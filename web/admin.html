@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>운영자 화면</title>
+<meta name="claude:search" content="메뉴 추천 앱의 운영자 화면. 운영자 인증 식당과 광고를 등록하고 켜고 끄고 지운다.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .page{max-width:1100px}
+  form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px 16px;align-items:end}
+  form.grid label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px}
+  .scroll{overflow-x:auto;margin-top:12px}
+  table{border-collapse:collapse;width:100%;background:var(--sheet);border-radius:6px}
+  th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--soft);vertical-align:top;font-size:15px}
+  td button{min-height:40px;padding:4px 10px;font-size:14px}
+  .off td{opacity:.55}
+</style>
+</head>
+<body>
+<header><a class="logo" href="./">오늘 뭐 먹지</a><nav id="slip"><a href="#">운영자 화면</a></nav></header>
+<main>
+<section class="page">
+  <h1>운영자 인증 식당과 광고</h1>
+  <p>여기 등록한 곳은 기분 추천에서 사용자가 고른 반경 안에 있고 메뉴 종류가 맞을 때만 나옵니다. 광고는 항상 "광고" 표시와 함께 일반 추천과 분리해 보여 줍니다. 무료 주소 검색은 번지까지 정확하지 않을 수 있으니, 등록한 뒤 "찍힌 위치 확인"으로 꼭 확인하세요.</p>
+  <form id="login" class="row">
+    <label class="sr" for="token">운영자 비밀번호</label>
+    <input id="token" type="password" placeholder="운영자 비밀번호 (.env의 ADMIN_TOKEN)" autocomplete="current-password">
+    <button class="primary" style="font-size:18px;min-height:44px;padding:8px 20px">들어가기</button>
+  </form>
+  <p id="status" class="hint" role="status"></p>
+
+  <div id="panel" hidden>
+    <h2>새로 등록</h2>
+    <form id="add" class="grid">
+      <label>구분<select id="f-kind"><option value="certified">운영자 인증</option><option value="ad">광고</option></select></label>
+      <label>상호<input id="f-name" required maxlength="80"></label>
+      <label>음식 종류<select id="f-cuisine"></select></label>
+      <label>메뉴 (비우면 종류 전체)<select id="f-dish"></select></label>
+      <label>주소<input id="f-address" required maxlength="200" placeholder="지도에서 찾을 수 있는 주소"></label>
+      <label>홈페이지 (선택)<input id="f-url" type="url" placeholder="https://"></label>
+      <label>한 줄 소개 (선택)<input id="f-note" maxlength="140"></label>
+      <label>노출 종료일 (선택)<input id="f-ends" type="date"></label>
+      <button class="primary" style="font-size:18px;min-height:48px">등록</button>
+    </form>
+    <h2>등록된 곳</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>구분</th><th>상호</th><th>종류·메뉴</th><th>주소</th><th>종료일</th><th>상태</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>
+</section>
+</main>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
